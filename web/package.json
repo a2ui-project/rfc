@@ -1,0 +1,22 @@
+{
+  "name": "@a2ui/rfc-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "proxy",
+    "app"
+  ],
+  "scripts": {
+    "build": "npm --workspace @a2ui/rfc-app run build && npm --workspace @a2ui/rfc-proxy run build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^5.1.2"
+  }
+}

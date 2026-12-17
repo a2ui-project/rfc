@@ -1,0 +1,66 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: Archive RFC Comments & Update Index
+
+on:
+  # pull_request_target gives a write token when a PR from a fork merges. The job
+  # checks out and runs only main, never code from the PR.
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Merged PR number to archive"
+        required: true
+        type: number
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: archive-rfc-comments
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Archive PR discussion and rebuild rfcs/index.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event_name == 'workflow_dispatch' && inputs.pr_number || github.event.pull_request.number }}
+        run: node scripts/archive_comments.mjs
+      - name: Commit archived discussion and updated index
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard rfcs/)" ]; then
+            echo "No RFC archive or index changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          shopt -s nullglob
+          files=(rfcs/*.comments.json rfcs/index.json)
+          git add "${files[@]}"
+          git commit -m "chore(rfc): archive PR #${{ github.event_name == 'workflow_dispatch' && inputs.pr_number || github.event.pull_request.number }} discussion [skip ci]"
+          git push origin main

@@ -1,0 +1,4 @@
+{
+  "description": "External working-group reviewers whose comments render expanded as member-tier in the A2UI RFC Reviewer even without GitHub repo collaborator status.",
+  "reviewers": []
+}

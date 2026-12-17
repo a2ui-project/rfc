@@ -1,0 +1,15 @@
+{
+  "name": "@a2ui/rfc-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/proxy/src/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@a2ui/rfc-shared": "*",
+    "@google-cloud/firestore": "^9.4.1"
+  }
+}

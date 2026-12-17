@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "rfcs": [
+    {
+      "id": "000.0001",
+      "subsystem": "000",
+      "slug": "spec-driven-development",
+      "path": "rfcs/000.0001-spec-driven-development.md",
+      "title": "Scaling A2UI codebases with spec-driven development",
+      "status": "accepted",
+      "authors": [
+        "@a2ui-team"
+      ],
+      "shepherd": "@gspencergoog",
+      "created": "2026-07-01",
+      "tags": [
+        "governance",
+        "sdd",
+        "blueprints"
+      ],
+      "trackingIssue": "",
+      "archivePath": null,
+      "archivedThreadCount": 0
+    },
+    {
+      "id": "000.0002",
+      "subsystem": "000",
+      "slug": "rfc-review-workflow",
+      "path": "rfcs/000.0002-rfc-review-workflow.md",
+      "title": "Public RFC Process & Inline-Commenting Web Reviewer",
+      "status": "draft",
+      "authors": [
+        "@gspencergoog"
+      ],
+      "shepherd": "@gspencergoog",
+      "created": "2026-12-09",
+      "tags": [
+        "governance",
+        "rfc",
+        "tooling"
+      ],
+      "trackingIssue": "",
+      "archivePath": "rfcs/000.0002-rfc-review-workflow.comments.json",
+      "archivedThreadCount": 10
+    },
+    {
+      "id": "500.0001",
+      "subsystem": "500",
+      "slug": "eval-suite-expansion",
+      "path": "rfcs/500.0001-eval-suite-expansion.md",
+      "title": "Evaluation dataset expansion and agentic data points design",
+      "status": "draft",
+      "authors": [
+        "@a2ui-team"
+      ],
+      "shepherd": "@gspencergoog",
+      "created": "2026-07-23",
+      "tags": [
+        "eval",
+        "tooling",
+        "datasets"
+      ],
+      "trackingIssue": "",
+      "archivePath": null,
+      "archivedThreadCount": 0
+    }
+  ]
+}

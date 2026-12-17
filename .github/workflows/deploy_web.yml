@@ -1,0 +1,98 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: Deploy RFC Reviewer to Cloud Run
+
+on:
+  workflow_dispatch:
+    inputs:
+      gcp_project:
+        description: "Target GCP project ID"
+        required: true
+      region:
+        description: "Cloud Run region"
+        required: true
+        default: "us-central1"
+      service_name:
+        description: "Cloud Run service name"
+        required: true
+        default: "a2ui-rfc-reviewer"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Validate workflow inputs
+        env:
+          GCP_PROJECT: ${{ inputs.gcp_project }}
+          REGION: ${{ inputs.region }}
+          SERVICE_NAME: ${{ inputs.service_name }}
+        run: |
+          for val in "$GCP_PROJECT" "$REGION" "$SERVICE_NAME"; do
+            if ! [[ "$val" =~ ^[a-z0-9-]+$ ]]; then
+              echo "Invalid input value: $val" >&2
+              exit 1
+            fi
+          done
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2
+      - name: Configure Artifact Registry auth
+        env:
+          REGION: ${{ inputs.region }}
+        run: gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+      - name: Build and push container image
+        env:
+          IMAGE: ${{ inputs.region }}-docker.pkg.dev/${{ inputs.gcp_project }}/a2ui/${{ inputs.service_name }}:${{ github.sha }}
+          NODE_BUILDER_IMAGE: ${{ vars.NODE_BUILDER_IMAGE || 'node:22-slim' }}
+          NODE_RUNTIME_IMAGE: ${{ vars.NODE_RUNTIME_IMAGE || 'gcr.io/distroless/nodejs22-debian13:nonroot' }}
+        run: |
+          docker build \
+            --build-arg "NODE_BUILDER_IMAGE=${NODE_BUILDER_IMAGE}" \
+            --build-arg "NODE_RUNTIME_IMAGE=${NODE_RUNTIME_IMAGE}" \
+            -f web/Dockerfile \
+            -t "$IMAGE" \
+            web/
+          docker push "$IMAGE"
+      - name: Deploy to Cloud Run
+        env:
+          GCP_PROJECT: ${{ inputs.gcp_project }}
+          REGION: ${{ inputs.region }}
+          SERVICE_NAME: ${{ inputs.service_name }}
+          IMAGE: ${{ inputs.region }}-docker.pkg.dev/${{ inputs.gcp_project }}/a2ui/${{ inputs.service_name }}:${{ github.sha }}
+          SPA_ORIGIN: ${{ vars.SPA_ORIGIN }}
+          ALLOWED_REPOS: ${{ vars.ALLOWED_REPOS }}
+        run: |
+          ENV_VARS="^@^SESSION_STORE=firestore@FIRESTORE_DATABASE_ID=rfc-reviewer-sessions"
+          if [[ -n "$SPA_ORIGIN" ]]; then
+            ENV_VARS="${ENV_VARS}@SPA_ORIGIN=${SPA_ORIGIN}"
+          fi
+          if [[ -n "$ALLOWED_REPOS" ]]; then
+            ENV_VARS="${ENV_VARS}@ALLOWED_REPOS=${ALLOWED_REPOS}"
+          fi
+          gcloud run deploy "$SERVICE_NAME" \
+            --project="$GCP_PROJECT" \
+            --region="$REGION" \
+            --image="$IMAGE" \
+            --ingress=internal-and-cloud-load-balancing \
+            --service-account="rfc-reviewer-sa@${GCP_PROJECT}.iam.gserviceaccount.com" \
+            --set-env-vars="$ENV_VARS" \
+            --set-secrets="GITHUB_APP_ID=rfc-github-app-id:latest,GITHUB_CLIENT_ID=rfc-github-client-id:latest,GITHUB_CLIENT_SECRET=rfc-github-client-secret:latest,GITHUB_APP_PRIVATE_KEY=rfc-github-app-private-key:latest,COOKIE_ENCRYPTION_KEY=rfc-cookie-encryption-key:latest"

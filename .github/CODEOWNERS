@@ -1,0 +1,10 @@
+# Default RFC shepherds and maintainers
+* @a2ui-project/maintainers @gspencergoog
+
+# Per-subsystem shepherd overrides (uncomment as subsystem leads are assigned):
+# /rfcs/000.* @a2ui-project/maintainers
+# /rfcs/100.* @a2ui-project/maintainers
+# /rfcs/200.* @a2ui-project/maintainers
+# /rfcs/300.* @a2ui-project/maintainers
+# /rfcs/400.* @a2ui-project/maintainers
+# /rfcs/500.* @a2ui-project/maintainers

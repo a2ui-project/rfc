@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "prNumber": 10,
+  "prUrl": "https://github.com/a2ui-project/rfc/pull/10",
+  "mergedAt": "2026-12-15T19:52:16Z",
+  "mergedCommitSha": "9ac8561ec3475e7afea4ea512a5a731944965500",
+  "approvals": [
+    {
+      "login": "jacobsimionato",
+      "submittedAt": "2026-12-14T00:31:56Z",
+      "state": "APPROVED",
+      "commitOid": "4a3e7a6195923462e3bcfc1bdd293e610e7527d6"
+    }
+  ],
+  "threads": [
+    {
+      "id": "PRRT_kwDOWNH7is7B6Qft",
+      "path": "rfcs/000.0002-rfc-review-workflow.md",
+      "originalPath": "rfcs/000.0000-rfc-review-workflow.md",
+      "startLine": null,
+      "endLine": null,
+      "isResolved": true,
+      "isOutdated": true,
+      "tier": "community",
+      "promotedByMemberReply": false,
+      "anchor": null,
+      "comments": [
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABIb5Hug",
+          "authorLogin": "gemini-code-assist",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/in/956858?v=4",
+          "authorAssociation": "NONE",
+          "bodyMarkdown": "![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)\n\nThe inline code block for the suggestion syntax is unbalanced. It currently has three backticks at the start and only one at the end, which will cause markdown rendering engines to parse the rest of the line or paragraph incorrectly. To display triple backticks inline, you should escape them by putting a backslash before each backtick, or wrap the entire phrase in four backticks.",
+          "createdAt": "2026-12-09T17:50:56Z",
+          "reactions": []
+        },
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABIgB56A",
+          "authorLogin": "gspencergoog",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/u/8867023?u=b6a389c4353c9f3295c0fffe58c4abe3bb531a49&v=4",
+          "authorAssociation": "CONTRIBUTOR",
+          "bodyMarkdown": "Fixed by wrapping the inline code span in four backticks.\n\n<sub><!-- agent-generated --><kbd>🤖 Agent-generated</kbd></sub>",
+          "createdAt": "2026-12-09T23:48:56Z",
+          "reactions": []
+        }
+      ]
+    },
+    {
+      "id": "PRRT_kwDOWNH7is7B6Qf4",
+      "path": "rfcs/000.0002-rfc-review-workflow.md",
+      "originalPath": "rfcs/000.0000-rfc-review-workflow.md",
+      "startLine": null,
+      "endLine": null,
+      "isResolved": true,
+      "isOutdated": true,
+      "tier": "community",
+      "promotedByMemberReply": false,
+      "anchor": null,
+      "comments": [
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABIb5Hyg",
+          "authorLogin": "gemini-code-assist",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/in/956858?v=4",
+          "authorAssociation": "NONE",
+          "bodyMarkdown": "![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)\n\nThe inline code block for the suggestion syntax is unbalanced here as well, with three backticks at the start and only one at the end. This will break markdown rendering for the rest of the paragraph. Please escape the backticks by putting a backslash before each backtick, or wrap the entire phrase in four backticks to ensure it renders correctly.",
+          "createdAt": "2026-12-09T17:50:56Z",
+          "reactions": []
+        },
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABIgB6yw",
+          "authorLogin": "gspencergoog",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/u/8867023?u=b6a389c4353c9f3295c0fffe58c4abe3bb531a49&v=4",
+          "authorAssociation": "CONTRIBUTOR",
+          "bodyMarkdown": "Fixed by wrapping the inline code span in four backticks.\n\n<sub><!-- agent-generated --><kbd>🤖 Agent-generated</kbd></sub>",
+          "createdAt": "2026-12-09T23:48:58Z",
+          "reactions": []
+        }
+      ]
+    },
+    {
+      "id": "PRRT_kwDOWNH7is7B6mVo",
+      "path": "rfcs/000.0002-rfc-review-workflow.md",
+      "originalPath": "rfcs/000.0000-rfc-review-workflow.md",
+      "startLine": null,
+      "endLine": null,
+      "isResolved": true,
+      "isOutdated": true,
+      "tier": "community",
+      "promotedByMemberReply": false,
+      "anchor": {
+        "exact": "Open for feedback in this Draft PR: Try highlighting text above, posting inline comments, testing ```suggestion edits, and verifying how threads appear both in the RFC Reviewer UI and natively on GitHub.",
+        "prefix": "d fork-PR suggestion fallbacks.\n",
+        "suffix": ""
+      },
+      "comments": [
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABIcCNOQ",
+          "authorLogin": "gspencergoog",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/u/8867023?u=b6a389c4353c9f3295c0fffe58c4abe3bb531a49&v=4",
+          "authorAssociation": "CONTRIBUTOR",
+          "bodyMarkdown": "Test Comment.",
+          "createdAt": "2026-12-09T18:02:12Z",
+          "reactions": []
+        }
+      ]
+    },
+    {
+      "id": "PRRT_kwDOWNH7is7CDbCc",
+      "path": "rfcs/000.0002-rfc-review-workflow.md",
+      "originalPath": "rfcs/000.0000-rfc-review-workflow.md",
+      "startLine": null,
+      "endLine": null,
+      "isResolved": true,
+      "isOutdated": true,
+      "tier": "community",
+      "promotedByMemberReply": false,
+      "anchor": {
+        "exact": "Requests",
+        "prefix": "ts.\nMoving to plain GitHub Pull ",
+        "suffix": " solves openness and version con"
+      },
+      "comments": [
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABIfundg",
+          "authorLogin": "jacobsimionato",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/u/6869388?v=4",
+          "authorAssociation": "NONE",
+          "bodyMarkdown": "Comment on word \"request\"",
+          "createdAt": "2026-12-09T23:14:18Z",
+          "reactions": []
+        }
+      ]
+    },
+    {
+      "id": "PRRT_kwDOWNH7is7ClYOb",
+      "path": "rfcs/000.0002-rfc-review-workflow.md",
+      "startLine": 20,
+      "endLine": 20,
+      "isResolved": true,
+      "isOutdated": false,
+      "tier": "community",
+      "promotedByMemberReply": false,
+      "anchor": null,
+      "comments": [
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABItyG2g",
+          "authorLogin": "andrewkolos",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/u/9027551?u=323c019d1e19d2367ad7db21e7bd564207073acf&v=4",
+          "authorAssociation": "NONE",
+          "bodyMarkdown": "hello ! :)",
+          "createdAt": "2026-12-10T21:56:10Z",
+          "reactions": []
+        }
+      ]
+    },
+    {
+      "id": "PRRT_kwDOWNH7is7Clcjq",
+      "path": "rfcs/000.0002-rfc-review-workflow.md",
+      "originalPath": "rfcs/000.0000-rfc-review-workflow.md",
+      "startLine": null,
+      "endLine": null,
+      "isResolved": true,
+      "isOutdated": true,
+      "tier": "community",
+      "promotedByMemberReply": false,
+      "anchor": {
+        "exact": "GitHub",
+        "prefix": ", and approval remains a native ",
+        "suffix": " PR thread visible to gh, IDEs, "
+      },
+      "comments": [
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABItzt2Q",
+          "authorLogin": "gspencergoog",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/u/8867023?u=b6a389c4353c9f3295c0fffe58c4abe3bb531a49&v=4",
+          "authorAssociation": "CONTRIBUTOR",
+          "bodyMarkdown": "```suggestion\nGithub Sucks\n```",
+          "createdAt": "2026-12-10T21:58:28Z",
+          "reactions": []
+        }
+      ]
+    },
+    {
+      "id": "PRRT_kwDOWNH7is7DEPbQ",
+      "path": "rfcs/000.0002-rfc-review-workflow.md",
+      "originalPath": "rfcs/000.0000-rfc-review-workflow.md",
+      "startLine": null,
+      "endLine": null,
+      "isResolved": true,
+      "isOutdated": true,
+      "tier": "community",
+      "promotedByMemberReply": false,
+      "anchor": {
+        "exact": "Github Sucks",
+        "prefix": "ub Pull Request review threads.\n",
+        "suffix": "\nMotivation & Problem Statement\n"
+      },
+      "comments": [
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABI6iitg",
+          "authorLogin": "andrewkolos",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/u/9027551?u=323c019d1e19d2367ad7db21e7bd564207073acf&v=4",
+          "authorAssociation": "NONE",
+          "bodyMarkdown": "):",
+          "createdAt": "2026-12-11T20:04:22Z",
+          "reactions": []
+        }
+      ]
+    },
+    {
+      "id": "PRRT_kwDOWNH7is7DE8aQ",
+      "path": "rfcs/000.0002-rfc-review-workflow.md",
+      "originalPath": "rfcs/000.0000-rfc-review-workflow.md",
+      "startLine": null,
+      "endLine": null,
+      "isResolved": true,
+      "isOutdated": true,
+      "tier": "community",
+      "promotedByMemberReply": false,
+      "anchor": {
+        "exact": "Github Sucks",
+        "prefix": "ub Pull Request review threads.\n",
+        "suffix": "\nMotivation & Problem Statement\n"
+      },
+      "comments": [
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABI61PNw",
+          "authorLogin": "gspencergoog",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/u/8867023?u=b6a389c4353c9f3295c0fffe58c4abe3bb531a49&v=4",
+          "authorAssociation": "CONTRIBUTOR",
+          "bodyMarkdown": "```suggestion\n\n```",
+          "createdAt": "2026-12-11T20:31:10Z",
+          "reactions": []
+        }
+      ]
+    },
+    {
+      "id": "PRRT_kwDOWNH7is7Dkjw9",
+      "path": "rfcs/000.0002-rfc-review-workflow.md",
+      "startLine": 27,
+      "endLine": 27,
+      "isResolved": false,
+      "isOutdated": false,
+      "tier": "community",
+      "promotedByMemberReply": false,
+      "anchor": null,
+      "comments": [
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABJHqFOQ",
+          "authorLogin": "jacobsimionato",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/u/6869388?v=4",
+          "authorAssociation": "NONE",
+          "bodyMarkdown": "I've found that Google's agent harness is now able to read and edit Google Docs a lot better than previously, so I'm not sure if agent access is such a big problem any more.",
+          "createdAt": "2026-12-13T23:56:42Z",
+          "reactions": []
+        },
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABJHzefQ",
+          "authorLogin": "jacobsimionato",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/u/6869388?v=4",
+          "authorAssociation": "NONE",
+          "bodyMarkdown": "Oh but maybe the real advantage here is discoverability. Having a repo of RFCs, and formalized review process will make it easier for humans and agents to find all the relevant RFCs at a particular time or particular field. @polina-c added a table to our weekly meeting doc of all the docs currently under review, because it was difficult to find them. This might mitigate that problem to some extent ( though there will be still be other Google-specific docs under review elsewhere).",
+          "createdAt": "2026-12-14T00:31:48Z",
+          "reactions": []
+        }
+      ]
+    },
+    {
+      "id": "PRRT_kwDOWNH7is7Dk5m3",
+      "path": "rfcs/000.0002-rfc-review-workflow.md",
+      "startLine": 28,
+      "endLine": 28,
+      "isResolved": false,
+      "isOutdated": false,
+      "tier": "community",
+      "promotedByMemberReply": false,
+      "anchor": null,
+      "comments": [
+        {
+          "id": "PRRC_kwDOWNH7is8AAAABJHy0oA",
+          "authorLogin": "jacobsimionato",
+          "authorAvatarUrl": "https://avatars.githubusercontent.com/u/6869388?v=4",
+          "authorAssociation": "NONE",
+          "bodyMarkdown": "Another benefit here in that this process smoothes the workflow of projects from design to implementation. E.g. our workflow is loosely:\n1. Create and review architectural design (could be in Google docs or as a PR using RFC viewer)\n2. Check in proposals / specifications / blueprint docs for agents to use\n3. Implement feature\n\nWe can do this workflow using google docs for phase 1. But, sometimes we never do step 2, or there is a delay between step 1 and 2 which delays step 3.\n\nWith this workflow, step 2 happens automatically, which means we don't end up losing the design docs for features as often, and coding agents more frequently are able to find the relevant design docs. Also, in the future, we might have agents which proactively start to create blueprints etc once the RFCs are reviewed. The sooner we get human intent ingested into version control in an unambiguous way, the sooner we can have agents take over and drive the process from there.",
+          "createdAt": "2026-12-14T00:29:13Z",
+          "reactions": []
+        }
+      ]
+    }
+  ]
+}
